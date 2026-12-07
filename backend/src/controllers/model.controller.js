@@ -540,7 +540,7 @@ const generateAIMBOM = async (req, res) => {
         version,
         requestedBy: req.user?.username || 'backend',
         requestedAt: new Date().toISOString(),
-        changedReports,
+        reports,
       })
     } catch (kafkaError) {
       aimbom.status = 'cancelled'
@@ -555,7 +555,7 @@ const generateAIMBOM = async (req, res) => {
       aimbom_id:  aimbom.aimbom_id,
       model_uuid: uuid,
       version,
-      changedReports,
+      reports,
     })
   } catch (error) {
     res.status(500).json({ message: 'Server error', error: error.message })
